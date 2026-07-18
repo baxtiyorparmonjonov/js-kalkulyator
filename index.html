@@ -1,122 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phone Calculator</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-
-<body class="bg-gradient from-slate-900 via-black to-slate-900 flex justify-center items-center min-h-screen">
-
-<div class="w-340px bg-black rounded-[40px] p-5 shadow-2xl border-4 border-gray-700">
-
-    <!-- Display -->
-
-    <div class="mb-6">
-
-        <p id="history"
-        class="text-right text-gray-400 text-xl h-8 overflow-hidden">
-        </p>
-
-        <h1 id="display"
-        class="text-white text-right text-6xl font-light break-all">
-            0
-        </h1>
-
-    </div>
-
-    <!-- Buttons -->
-
-    <div class="grid grid-cols-4 gap-3">
-
-        <button id="clear"
-        class="bg-gray-400 text-black rounded-full h-16 text-2xl font-bold active:scale-95">
-            AC
-        </button>
-
-        <button id="plusminus"
-        class="bg-gray-400 text-black rounded-full h-16 text-2xl active:scale-95">
-            +/-
-        </button>
-
-        <button id="percent"
-        class="bg-gray-400 text-black rounded-full h-16 text-2xl active:scale-95">
-            %
-        </button>
-
-        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
-            ÷
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            7
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            8
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            9
-        </button>
-
-        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
-            ×
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            4
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            5
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            6
-        </button>
-
-        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
-            −
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            1
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            2
-        </button>
-
-        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            3
-        </button>
-
-        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
-            +
-        </button>
-
-        <button class="number col-span-2 bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            0
-        </button>
-
-        <button id="dot"
-        class="bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
-            .
-        </button>
-
-        <button id="equal"
-        class="bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
-            =
-        </button>
-
-    </div>
-
+  <head>
+    <meta charset="UTF-8" />
+   <link rel="icon" type="image/svg+xml" href="/calculator.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Kalkulyator</title>
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body class="bg-gray-950 flex justify-center items-center h-screen">
+    <div class="max-w-xl mx-auto bg-slate-800 rounded-2xl p-8">
+      <h1 class="text-white font-bold text-4xl flex justify-center mt-5">js KALKULATOR</h1>
+    
+    <div class="bg-slate-700 rounded-xl p-4 mt-8">
+    <h2 class="text-2xl font-bold text-white">Natija</h2>
+    <p class="text-7xl text-green-500 mt-3" id="result">0</p>
 </div>
+      <div class="flex justify-center gap-8 mt-8">
+    <div class="flex flex-col">
+        <label class="text-2xl mb-2 text-white">1-son</label>
+        <input
+            type="number"
+            class="w-56 h-12 rounded-lg bg-slate-600 px-3 outline-none text-white"
+            id="input1"
+        />
+    </div>
 
-<script src="./src/main.js"></script>
-
-</body>
+    <div class="flex flex-col">
+        <label class="text-2xl mb-2 text-white">2-son</label>
+        <input
+            type="number"
+            class="w-56 h-12 rounded-lg bg-slate-600 px-3 outline-none text-white"
+            id="input2"
+        />
+    </div>
+</div>
+      <div class="grid grid-cols-4 gap-3 mt-8">
+    <button class="h-20 rounded-xl bg-slate-700 text-5xl hover:bg-slate-600" id="btnadd">+</button>
+    <button class="h-20 rounded-xl bg-slate-700 text-5xl hover:bg-slate-600" id="btnsubtract">−</button>
+    <button class="h-20 rounded-xl bg-slate-700 text-5xl hover:bg-slate-600" id="btnmultiply">&times;</button>
+    <button class="h-20 rounded-xl bg-slate-700 text-5xl hover:bg-slate-600" id="btndivide">&divide;</button>
+</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
