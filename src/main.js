@@ -1,183 +1,215 @@
-const input1 = document.querySelector("#input1");
-const input2 = document.querySelector("#input2");
-
-const result = document.querySelector("#result");
-
-const btnadd = document.querySelector("#btnadd");
-const btnsubtract = document.querySelector("#btnsubtract");
-const btnmultiply = document.querySelector("#btnmultiply");
-const btndivide = document.querySelector("#btndivide");
-
-const clear = document.querySelector("#clear");
-const historyClear = document.querySelector("#historyClear");
-
+const display = document.querySelector("#display");
 const history = document.querySelector("#history");
 
-let historyList = [];
+const numbers = document.querySelectorAll(".number");
+const operators = document.querySelectorAll(".operator");
 
-// =========================
-// Sonlarni olish
-// =========================
+const equal = document.querySelector("#equal");
+const clear = document.querySelector("#clear");
+const plusminus = document.querySelector("#plusminus");
+const percent = document.querySelector("#percent");
+const dot = document.querySelector("#dot");
 
-function getValues() {
-    const num1 = parseFloat(input1.value);
-    const num2 = parseFloat(input2.value);
+let current = "0";
+let firstNumber = null;
+let operator = null;
+let waitingForSecond = false;
 
-    if (isNaN(num1) || isNaN(num2)) {
-        alert("Iltimos ikkala sonni ham kiriting!");
-        return null;
-    }
-
-    return { num1, num2 };
+// Ekranni yangilash
+function updateDisplay() {
+    display.textContent = current;
 }
 
-// =========================
-// Tarixga qo'shish
-// =========================
+// Raqam bosilganda
+numbers.forEach(btn => {
+    btn.addEventListener("click", () => {
 
-function addHistory(text) {
+        const value = btn.textContent;
 
-    historyList.unshift(text);
+        if (waitingForSecond) {
+            current = value;
+            waitingForSecond = false;
+        } else {
+            current = current === "0" ? value : current + value;
+        }
 
-    if (historyList.length > 10) {
-        historyList.pop();
+        updateDisplay();
+
+    });
+});
+
+// Nuqta
+dot.addEventListener("click", () => {
+
+    if (!current.includes(".")) {
+        current += ".";
     }
 
-    history.innerHTML = "";
+    updateDisplay();
 
-    historyList.forEach(item => {
+});
 
-        const li = document.createElement("li");
+// Operator
+operators.forEach(btn => {
 
-        li.className =
-            "bg-slate-600 p-3 rounded-lg";
+    btn.addEventListener("click", () => {
 
-        li.textContent = item;
+        firstNumber = Number(current);
 
-        history.appendChild(li);
+        operator = btn.textContent;
+
+        history.textContent = `${firstNumber} ${operator}`;
+
+        waitingForSecond = true;
 
     });
 
-}
+});
 
-// =========================
-// Hisoblash
-// =========================
+// =
+equal.addEventListener("click", () => {
 
-function calculate(type) {
+    if (firstNumber === null || operator === null) return;
 
-    const values = getValues();
+    const secondNumber = Number(current);
 
-    if (!values) return;
+    let result = 0;
 
-    const { num1, num2 } = values;
-
-    let answer;
-
-    let sign;
-
-    switch (type) {
+    switch (operator) {
 
         case "+":
-            answer = num1 + num2;
-            sign = "+";
+            result = firstNumber + secondNumber;
             break;
 
-        case "-":
-            answer = num1 - num2;
-            sign = "-";
+        case "−":
+            result = firstNumber - secondNumber;
             break;
 
-        case "*":
-            answer = num1 * num2;
-            sign = "×";
+        case "×":
+            result = firstNumber * secondNumber;
             break;
 
-        case "/":
+        case "÷":
 
-            if (num2 === 0) {
-                alert("0 ga bo'lib bo'lmaydi!");
+            if (secondNumber === 0) {
+
+                display.textContent = "Error";
+
+                history.textContent = "0 ga bo'lib bo'lmaydi";
+
+                current = "0";
+                firstNumber = null;
+                operator = null;
+
                 return;
+
             }
 
-            answer = num1 / num2;
-            sign = "÷";
-
+            result = firstNumber / secondNumber;
             break;
 
     }
 
-    result.textContent = answer;
+    history.textContent = `${firstNumber} ${operator} ${secondNumber} =`;
 
-    addHistory(`${num1} ${sign} ${num2} = ${answer}`);
+    current = String(result);
 
-}
+    updateDisplay();
 
-// =========================
-// Tugmalar
-// =========================
+    firstNumber = null;
+    operator = null;
 
-btnadd.addEventListener("click", () => {
-    calculate("+");
 });
 
-btnsubtract.addEventListener("click", () => {
-    calculate("-");
-});
-
-btnmultiply.addEventListener("click", () => {
-    calculate("*");
-});
-
-btndivide.addEventListener("click", () => {
-    calculate("/");
-});
-
-// =========================
-// Clear
-// =========================
-
+// AC
 clear.addEventListener("click", () => {
 
-    input1.value = "";
+    current = "0";
+    firstNumber = null;
+    operator = null;
+    waitingForSecond = false;
 
-    input2.value = "";
+    history.textContent = "";
 
-    result.textContent = "0";
-
-});
-
-// =========================
-// History Clear
-// =========================
-
-historyClear.addEventListener("click", () => {
-
-    historyList = [];
-
-    history.innerHTML = "";
+    updateDisplay();
 
 });
 
-// =========================
-// Enter bosilganda
-// =========================
+// +/-
+plusminus.addEventListener("click", () => {
 
-input1.addEventListener("keydown", (e) => {
+    current = String(Number(current) * -1);
 
-    if (e.key === "Enter") {
+    updateDisplay();
 
-        calculate("+");
+});
+
+// %
+percent.addEventListener("click", () => {
+
+    current = String(Number(current) / 100);
+
+    updateDisplay();
+
+});
+
+// Keyboard
+
+document.addEventListener("keydown", (e) => {
+
+    if (!isNaN(e.key)) {
+
+        if (waitingForSecond) {
+
+            current = e.key;
+            waitingForSecond = false;
+
+        } else {
+
+            current = current === "0" ? e.key : current + e.key;
+
+        }
+
+        updateDisplay();
 
     }
 
-});
+    if (e.key === ".") {
 
-input2.addEventListener("keydown", (e) => {
+        if (!current.includes(".")) {
+
+            current += ".";
+
+            updateDisplay();
+
+        }
+
+    }
+
+    if (e.key === "+") operator = "+";
+    if (e.key === "-") operator = "−";
+    if (e.key === "*") operator = "×";
+    if (e.key === "/") operator = "÷";
+
+    if (["+", "-", "*", "/"].includes(e.key)) {
+
+        firstNumber = Number(current);
+
+        waitingForSecond = true;
+
+        history.textContent = `${firstNumber} ${operator}`;
+
+    }
 
     if (e.key === "Enter") {
 
-        calculate("+");
+        equal.click();
+
+    }
+
+    if (e.key === "Escape") {
+
+        clear.click();
 
     }
 

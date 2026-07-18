@@ -1,152 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Calculator</title>
 
-  <title>JS Calculator</title>
-
-  <link rel="stylesheet" href="./src/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body
-  class="bg-gradient-to-br from-slate-900 via-gray-900 to-black min-h-screen flex justify-center items-center p-5">
+<body class="bg-gradient from-slate-900 via-black to-slate-900 flex justify-center items-center min-h-screen">
 
-  <div
-    class="w-full max-w-2xl bg-slate-800/90 backdrop-blur-lg rounded-3xl shadow-2xl p-6 sm:p-8">
+<div class="w-340px bg-black rounded-[40px] p-5 shadow-2xl border-4 border-gray-700">
 
-    <h1
-      class="text-white text-3xl sm:text-5xl font-bold text-center mb-8">
-       JS Calculator
-    </h1>
+    <!-- Display -->
 
-    <!-- Result -->
+    <div class="mb-6">
 
-    <div class="bg-slate-700 rounded-2xl p-5">
+        <p id="history"
+        class="text-right text-gray-400 text-xl h-8 overflow-hidden">
+        </p>
 
-      <p class="text-gray-300 text-lg">
-        Natija
-      </p>
-
-      <p id="result"
-        class="text-green-400 font-bold text-4xl sm:text-6xl break-all overflow-x-auto mt-2">
-        0
-      </p>
-
-    </div>
-
-    <!-- Inputs -->
-
-    <div
-      class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-
-      <div>
-
-        <label
-          class="text-white block mb-2 text-lg">
-          1-son
-        </label>
-
-        <input
-          id="input1"
-          type="number"
-          placeholder="Birinchi son"
-
-          class="w-full h-12 rounded-xl bg-slate-700 text-white px-4 outline-none focus:ring-2 focus:ring-blue-500">
-
-      </div>
-
-      <div>
-
-        <label
-          class="text-white block mb-2 text-lg">
-          2-son
-        </label>
-
-        <input
-          id="input2"
-          type="number"
-          placeholder="Ikkinchi son"
-
-          class="w-full h-12 rounded-xl bg-slate-700 text-white px-4 outline-none focus:ring-2 focus:ring-blue-500">
-
-      </div>
+        <h1 id="display"
+        class="text-white text-right text-6xl font-light break-all">
+            0
+        </h1>
 
     </div>
 
     <!-- Buttons -->
 
-    <div
-      class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+    <div class="grid grid-cols-4 gap-3">
 
-      <button
-        id="btnadd"
-        class="h-16 rounded-xl bg-blue-600 hover:bg-blue-700 duration-300 text-white text-3xl font-bold">
-        +
-      </button>
+        <button id="clear"
+        class="bg-gray-400 text-black rounded-full h-16 text-2xl font-bold active:scale-95">
+            AC
+        </button>
 
-      <button
-        id="btnsubtract"
-        class="h-16 rounded-xl bg-red-600 hover:bg-red-700 duration-300 text-white text-3xl font-bold">
-        −
-      </button>
+        <button id="plusminus"
+        class="bg-gray-400 text-black rounded-full h-16 text-2xl active:scale-95">
+            +/-
+        </button>
 
-      <button
-        id="btnmultiply"
-        class="h-16 rounded-xl bg-green-600 hover:bg-green-700 duration-300 text-white text-3xl font-bold">
-        ×
-      </button>
+        <button id="percent"
+        class="bg-gray-400 text-black rounded-full h-16 text-2xl active:scale-95">
+            %
+        </button>
 
-      <button
-        id="btndivide"
-        class="h-16 rounded-xl bg-yellow-500 hover:bg-yellow-600 duration-300 text-white text-3xl font-bold">
-        ÷
-      </button>
+        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
+            ÷
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            7
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            8
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            9
+        </button>
+
+        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
+            ×
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            4
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            5
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            6
+        </button>
+
+        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
+            −
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            1
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            2
+        </button>
+
+        <button class="number bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            3
+        </button>
+
+        <button class="operator bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
+            +
+        </button>
+
+        <button class="number col-span-2 bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            0
+        </button>
+
+        <button id="dot"
+        class="bg-gray-800 text-white rounded-full h-16 text-3xl active:scale-95">
+            .
+        </button>
+
+        <button id="equal"
+        class="bg-orange-500 text-white rounded-full h-16 text-3xl active:scale-95">
+            =
+        </button>
 
     </div>
 
-    <!-- Extra Buttons -->
+</div>
 
-    <div
-      class="grid grid-cols-2 gap-4 mt-5">
-
-      <button
-        id="clear"
-        class="h-14 rounded-xl bg-gray-700 hover:bg-gray-600 text-white font-bold">
-        Clear
-      </button>
-
-      <button
-        id="historyClear"
-        class="h-14 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold">
-        History Clear
-      </button>
-
-    </div>
-
-    <!-- History -->
-
-    <div
-      class="bg-slate-700 rounded-2xl p-5 mt-8">
-
-      <h2
-        class="text-white text-2xl font-bold mb-3">
-        History
-      </h2>
-
-      <ul
-        id="history"
-        class="space-y-2 text-white max-h-52 overflow-y-auto">
-
-      </ul>
-
-    </div>
-
-  </div>
-
-  <script type="module" src="./src/main.js"></script>
+<script src="./src/main.js"></script>
 
 </body>
-
 </html>
